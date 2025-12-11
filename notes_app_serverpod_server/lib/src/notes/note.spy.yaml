@@ -1,0 +1,8 @@
+
+class: Note
+table: notes
+fields:
+  author: String
+  text: String
+  date: DateTime
+  description: String?
