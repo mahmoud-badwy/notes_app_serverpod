@@ -41,10 +41,11 @@ class EndpointNote extends _i1.EndpointRef {
   @override
   String get name => 'note';
 
-  _i2.Future<List<_i4.Note>> getNotes() =>
-      caller.callServerEndpoint<List<_i4.Note>>(
+  _i2.Stream<List<_i4.Note>> getNotes() => caller
+      .callStreamingServerEndpoint<_i2.Stream<List<_i4.Note>>, List<_i4.Note>>(
         'note',
         'getNotes',
+        {},
         {},
       );
 

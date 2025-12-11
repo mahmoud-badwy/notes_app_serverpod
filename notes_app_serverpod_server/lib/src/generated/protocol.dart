@@ -164,6 +164,9 @@ class Protocol extends _i1.SerializationManagerServer {
     if (className != null) {
       return 'serverpod.$className';
     }
+    if (data is List<_i5.Note>) {
+      return 'List<Note>';
+    }
     return null;
   }
 
@@ -182,6 +185,9 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
       return _i2.Protocol().deserializeByClassName(data);
+    }
+    if (dataClassName == 'List<Note>') {
+      return deserialize<List<_i5.Note>>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

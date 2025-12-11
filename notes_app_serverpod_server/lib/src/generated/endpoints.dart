@@ -61,16 +61,6 @@ class Endpoints extends _i1.EndpointDispatch {
       name: 'note',
       endpoint: endpoints['note']!,
       methodConnectors: {
-        'getNotes': _i1.MethodConnector(
-          name: 'getNotes',
-          params: {},
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async =>
-                  (endpoints['note'] as _i3.NoteEndpoint).getNotes(session),
-        ),
         'insertNote': _i1.MethodConnector(
           name: 'insertNote',
           params: {
@@ -88,6 +78,18 @@ class Endpoints extends _i1.EndpointDispatch {
                 session,
                 params['note'],
               ),
+        ),
+        'getNotes': _i1.MethodStreamConnector(
+          name: 'getNotes',
+          params: {},
+          streamParams: {},
+          returnType: _i1.MethodStreamReturnType.streamType,
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['note'] as _i3.NoteEndpoint).getNotes(session),
         ),
       },
     );

@@ -96,6 +96,9 @@ class Protocol extends _i1.SerializationManager {
       case _i3.Note():
         return 'Note';
     }
+    if (data is List<_i4.Note>) {
+      return 'List<Note>';
+    }
     return null;
   }
 
@@ -110,6 +113,9 @@ class Protocol extends _i1.SerializationManager {
     }
     if (dataClassName == 'Note') {
       return deserialize<_i3.Note>(data['data']);
+    }
+    if (dataClassName == 'List<Note>') {
+      return deserialize<List<_i4.Note>>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

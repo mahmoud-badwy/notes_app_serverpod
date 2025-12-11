@@ -2,8 +2,8 @@ import 'package:notes_app_serverpod_server/src/generated/notes/note.dart';
 import 'package:serverpod/serverpod.dart';
 
 class NoteEndpoint extends Endpoint {
-  Future<List<Note>> getNotes(Session session) async {
-    return await Note.db.find(
+  Stream<List<Note>> getNotes(Session session) async* {
+    yield await Note.db.find(
       session,
       orderBy: (t) => t.date,
       orderDescending: true,
