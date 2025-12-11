@@ -39,8 +39,26 @@ class AllNotes extends StatelessWidget {
               itemBuilder: (context, index) {
                 final note = notes[index];
                 return ListTile(
-                  title: Text(note.text),
-                  subtitle: Text(note.description ?? ""),
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(note.text),
+                      Text(
+                        "by ${note.author}",
+                        style: TextStyle(
+                          color: Colors.deepPurple[200],
+                        ),
+                      ),
+                    ],
+                  ),
+                  subtitle: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                    children: [
+                      Text(note.description ?? ""),
+                      Text(note.date.toString()),
+                    ],
+                  ),
                   trailing: IconButton(
                     onPressed: () => controllerF.deleteNote(note.id!),
                     icon: Icon(Icons.delete),
@@ -57,10 +75,11 @@ class AllNotes extends StatelessWidget {
 
 Future<dynamic> addNewNoteDialog(
   BuildContext context,
-  Future<Null> Function(String, String) onNoteAdded,
+  Future<Null> Function(String, String, String) onNoteAdded,
 ) {
   final TextEditingController noteText = TextEditingController();
   final TextEditingController auther = TextEditingController();
+  final TextEditingController details = TextEditingController();
   return showDialog(
     context: context,
     builder: (_) {
@@ -81,11 +100,19 @@ Future<dynamic> addNewNoteDialog(
                 hintText: 'Enter author name',
               ),
             ),
+
+            TextField(
+              controller: details,
+              decoration: InputDecoration(
+                hintText: 'Enter details',
+              ),
+            ),
           ],
         ),
         actions: [
           ElevatedButton(
-            onPressed: () => onNoteAdded(noteText.text, auther.text),
+            onPressed: () =>
+                onNoteAdded(noteText.text, auther.text, details.text),
             child: Text('Add'),
           ),
         ],

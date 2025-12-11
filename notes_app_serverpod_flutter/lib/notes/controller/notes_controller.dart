@@ -14,12 +14,12 @@ class NotesController extends ChangeNotifier {
   Future<void> insertNote(BuildContext context) async {
     addNewNoteDialog(
       context,
-      (note, auther) async {
+      (note, auther, details) async {
         _isLoading = true;
         notifyListeners();
         final newNote = Note(
           text: note,
-          description: 'This is a newly added note.',
+          description: details,
           date: DateTime.now(),
           author: auther == '' ? 'Mahmoud' : auther,
         );
