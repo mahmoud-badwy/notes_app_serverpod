@@ -40,4 +40,15 @@ class NotesController extends ChangeNotifier {
       },
     );
   }
+
+  Future<void> deleteNote(int noteId) async {
+    _isLoading = true;
+    notifyListeners();
+
+    await ClientService.client.note.deleteNote(
+      noteId,
+    );
+    _isLoading = false;
+    notifyListeners();
+  }
 }

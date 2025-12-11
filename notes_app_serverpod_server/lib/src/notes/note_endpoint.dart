@@ -13,4 +13,11 @@ class NoteEndpoint extends Endpoint {
   Future<Note> insertNote(Session session, Note note) async {
     return await Note.db.insertRow(session, note);
   }
+
+  Future<void> deleteNote(Session session, int noteId) async {
+    final note = await Note.db.findById(session, noteId);
+    if (note == null) return;
+
+    await Note.db.deleteRow(session, note);
+  }
 }

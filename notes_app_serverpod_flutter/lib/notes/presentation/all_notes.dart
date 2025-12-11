@@ -9,15 +9,16 @@ class AllNotes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NotesController controller = Provider.of<NotesController>(context);
+    final NotesController controllerF = Provider.of<NotesController>(
+      context,
+      listen: false,
+    );
     return Scaffold(
       appBar: AppBar(
         title: const Text('All Notes'),
         actions: [
           IconButton(
-            onPressed: () => Provider.of<NotesController>(
-              context,
-              listen: false,
-            ).insertNote(context),
+            onPressed: () => controllerF.insertNote(context),
             icon: Icon(Icons.add),
           ),
         ],
@@ -40,6 +41,10 @@ class AllNotes extends StatelessWidget {
                 return ListTile(
                   title: Text(note.text),
                   subtitle: Text(note.description ?? ""),
+                  trailing: IconButton(
+                    onPressed: () => controllerF.deleteNote(note.id!),
+                    icon: Icon(Icons.delete),
+                  ),
                 );
               },
             );

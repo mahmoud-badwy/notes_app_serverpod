@@ -55,6 +55,12 @@ class EndpointNote extends _i1.EndpointRef {
         'insertNote',
         {'note': note},
       );
+
+  _i2.Future<void> deleteNote(int noteId) => caller.callServerEndpoint<void>(
+    'note',
+    'deleteNote',
+    {'noteId': noteId},
+  );
 }
 
 class Client extends _i1.ServerpodClientShared {
