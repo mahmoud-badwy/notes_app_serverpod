@@ -29,7 +29,6 @@ dependencies:
     sdk: flutter
   notes_app_serverpod_client:
     path: ../notes_app_serverpod_client
-  serverpod_auth_idp_flutter: 3.0.1
   serverpod_flutter: 3.0.1
 
 dev_dependencies:
