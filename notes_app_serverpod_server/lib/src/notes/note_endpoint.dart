@@ -10,4 +10,8 @@ class NoteEndpoint extends Endpoint {
       orderDescending: true,
     );
   }
+
+  Future<Note> insertNote(Session session, Note note) async {
+    return await Note.db.insertRow(session, note);
+  }
 }

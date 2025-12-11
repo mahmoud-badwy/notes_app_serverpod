@@ -15,10 +15,12 @@ import '../endpoints/email_idp_endpoint.dart' as _i2;
 import '../endpoints/jwt_refresh_endpoint.dart' as _i3;
 import '../greeting_endpoint.dart' as _i4;
 import '../notes/note_endpoint.dart' as _i5;
-import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+import 'package:notes_app_serverpod_server/src/generated/notes/note.dart'
     as _i6;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _i7;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _i8;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -289,11 +291,29 @@ class Endpoints extends _i1.EndpointDispatch {
                 params['userId'],
               ),
         ),
+        'insertNote': _i1.MethodConnector(
+          name: 'insertNote',
+          params: {
+            'note': _i1.ParameterDescription(
+              name: 'note',
+              type: _i1.getType<_i6.Note>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['note'] as _i5.NoteEndpoint).insertNote(
+                session,
+                params['note'],
+              ),
+        ),
       },
     );
-    modules['serverpod_auth_idp'] = _i6.Endpoints()
+    modules['serverpod_auth_idp'] = _i7.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i7.Endpoints()
+    modules['serverpod_auth_core'] = _i8.Endpoints()
       ..initializeEndpoints(server);
   }
 }

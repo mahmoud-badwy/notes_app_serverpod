@@ -265,6 +265,13 @@ class EndpointNote extends _i2.EndpointRef {
         'getNotes',
         {'userId': userId},
       );
+
+  _i3.Future<_i6.Note> insertNote(_i6.Note note) =>
+      caller.callServerEndpoint<_i6.Note>(
+        'note',
+        'insertNote',
+        {'note': note},
+      );
 }
 
 class Modules {

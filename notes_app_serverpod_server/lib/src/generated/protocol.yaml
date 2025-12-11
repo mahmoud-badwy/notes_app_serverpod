@@ -12,3 +12,4 @@ greeting:
   - hello:
 note:
   - getNotes:
+  - insertNote:
