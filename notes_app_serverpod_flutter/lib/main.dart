@@ -1,20 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:notes_app_serverpod_client/notes_app_serverpod_client.dart';
-import 'package:serverpod_flutter/serverpod_flutter.dart';
-
-late final Client client;
-
-late String serverUrl;
+import 'package:notes_app_serverpod_flutter/core/client_service.dart';
 
 void main() {
-  const serverUrlFromEnv = String.fromEnvironment('SERVER_URL');
-  final serverUrl = serverUrlFromEnv.isEmpty
-      ? 'http://$localhost:8080/'
-      : serverUrlFromEnv;
-
-  client = Client(serverUrl)
-    ..connectivityMonitor = FlutterConnectivityMonitor();
-
+  ClientService.init();
   runApp(const MyApp());
 }
 
@@ -72,7 +60,9 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
   /// is successful.
   void _callHello() async {
     try {
-      final result = await client.greeting.hello(_textEditingController.text);
+      final result = await ClientService.client.greeting.hello(
+        _textEditingController.text,
+      );
       setState(() {
         _errorMessage = null;
         _resultMessage = result.message;
