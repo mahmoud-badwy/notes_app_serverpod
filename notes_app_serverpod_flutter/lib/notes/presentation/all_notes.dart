@@ -8,12 +8,22 @@ class AllNotes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final NotesController controller = Provider.of<NotesController>(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('All Notes'),
+        actions: [
+          IconButton(
+            onPressed: () => Provider.of<NotesController>(
+              context,
+              listen: false,
+            ).insertNote(context),
+            icon: Icon(Icons.add),
+          ),
+        ],
       ),
       body: StreamBuilder<List<Note>>(
-        stream: Provider.of<NotesController>(context).listenToAllNotes(),
+        stream: controller.listenToAllNotes(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -38,4 +48,43 @@ class AllNotes extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<dynamic> addNewNoteDialog(
+  BuildContext context,
+  Future<Null> Function(String, String) onNoteAdded,
+) {
+  final TextEditingController noteText = TextEditingController();
+  final TextEditingController auther = TextEditingController();
+  return showDialog(
+    context: context,
+    builder: (_) {
+      return AlertDialog.adaptive(
+        title: Text("Add New Note"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: noteText,
+              decoration: InputDecoration(
+                hintText: 'Enter note text',
+              ),
+            ),
+            TextField(
+              controller: auther,
+              decoration: InputDecoration(
+                hintText: 'Enter author name',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () => onNoteAdded(noteText.text, auther.text),
+            child: Text('Add'),
+          ),
+        ],
+      );
+    },
+  );
 }
