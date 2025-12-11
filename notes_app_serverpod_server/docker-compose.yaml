@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: notes_app_serverpod
+      POSTGRES_PASSWORD: "XfEhEvZUyci2rWfKaLDcZ1Lj5hB02jbr"
+    volumes:
+      - notes_app_serverpod_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "pQ2uGRiH6g_vjeoePlA-DIKm2N7Brxry"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: notes_app_serverpod_test
+      POSTGRES_PASSWORD: "3OdranbVB5swjT8hFU8sYVfMeqgRpRQo"
+    volumes:
+      - notes_app_serverpod_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "BEOdHhag7B0I9arzms6QxBVOcW0zri3f"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  notes_app_serverpod_data:
+  notes_app_serverpod_test_data:
